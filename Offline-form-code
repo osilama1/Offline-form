@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Offline Form (Google Form Style)</h2>
+  
+  <form id="myForm">
+    <label>Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Email:</label>
+    <input type="email" id="email" required>
+
+    <label>Feedback:</label>
+    <textarea id="feedback" required></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <h3>Saved Responses</h3>
+  <ul id="responses"></ul>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #f7f7f7;
+}
+
+h2 {
+  color: #333;
+}
+
+form {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  max-width: 400px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, textarea, button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #45a049;
+}
+
+ul {
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  background: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+const form = document.getElementById("myForm");
+const responsesList = document.getElementById("responses");
+
+// Load saved responses on page load
+function loadResponses() {
+  const responses = JSON.parse(localStorage.getItem("responses")) || [];
+  responsesList.innerHTML = "";
+  responses.forEach(r => {
+    const li = document.createElement("li");
+    li.textContent = `${r.name} (${r.email}): ${r.feedback}`;
+    responsesList.appendChild(li);
+  });
+}
+
+// Save new response
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const feedback = document.getElementById("feedback").value;
+
+  const responses = JSON.parse(localStorage.getItem("responses")) || [];
+  responses.push({ name, email, feedback });
+  localStorage.setItem("responses", JSON.stringify(responses));
+
+  form.reset();
+  loadResponses();
+});
+
+// Load on start
+loadResponses();
